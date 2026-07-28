@@ -1,0 +1,1272 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AlphaPort2_Pack · Ontology 应用探索报告</title>
+<style>
+:root {
+  --bg-primary: #0a0e1a;
+  --bg-secondary: #111827;
+  --bg-card: #1a2235;
+  --bg-card-hover: #222d44;
+  --accent: #3b82f6;
+  --accent-glow: rgba(59, 130, 246, 0.15);
+  --accent-light: #60a5fa;
+  --text-primary: #e8eef5;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --border: rgba(59, 130, 246, 0.15);
+  --green: #22c55e;
+  --amber: #f59e0b;
+  --red: #ef4444;
+  --teal: #14b8a6;
+  --purple: #a855f7;
+  --radius: 12px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* === Navigation === */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 280px;
+  height: 100vh;
+  background: var(--bg-secondary);
+  border-right: 1px solid var(--border);
+  overflow-y: auto;
+  z-index: 100;
+  padding: 24px 0;
+  transition: transform 0.3s;
+}
+
+.nav-brand {
+  padding: 0 24px 20px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 16px;
+}
+
+.nav-brand h2 {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--accent-light);
+  margin-bottom: 4px;
+}
+
+.nav-brand p {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.nav-item {
+  display: block;
+  padding: 10px 24px;
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: 13px;
+  border-left: 3px solid transparent;
+  transition: all 0.2s;
+  cursor: pointer;
+}
+
+.nav-item:hover {
+  background: var(--bg-card);
+  color: var(--text-primary);
+  border-left-color: var(--accent);
+}
+
+.nav-item.active {
+  background: var(--accent-glow);
+  color: var(--accent-light);
+  border-left-color: var(--accent);
+}
+
+/* === Main === */
+.main {
+  margin-left: 280px;
+  padding: 48px 56px;
+  max-width: 1100px;
+}
+
+/* === Hero === */
+.hero {
+  text-align: center;
+  padding: 60px 40px 48px;
+  background: linear-gradient(135deg, var(--bg-card) 0%, var(--bg-secondary) 100%);
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  margin-bottom: 48px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -20%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero h1 {
+  font-size: 32px;
+  font-weight: 800;
+  margin-bottom: 12px;
+  position: relative;
+}
+
+.hero .subtitle {
+  font-size: 15px;
+  color: var(--text-secondary);
+  position: relative;
+}
+
+.hero .meta {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin-top: 24px;
+  flex-wrap: wrap;
+  position: relative;
+}
+
+.meta-chip {
+  padding: 6px 16px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.meta-chip strong {
+  color: var(--accent-light);
+}
+
+/* === Section === */
+.section {
+  margin-bottom: 56px;
+  scroll-margin-top: 24px;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.section-num {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--accent);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.section-title {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+h3 {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--accent-light);
+  margin: 28px 0 14px;
+}
+
+h4 {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 20px 0 10px;
+}
+
+p {
+  margin-bottom: 14px;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+p strong {
+  color: var(--text-primary);
+}
+
+/* === Table === */
+.table-wrap {
+  overflow-x: auto;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  margin: 16px 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+th {
+  background: var(--bg-card);
+  padding: 12px 16px;
+  text-align: left;
+  font-weight: 600;
+  color: var(--accent-light);
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+td {
+  padding: 12px 16px;
+  border-bottom: 1px solid rgba(59, 130, 246, 0.08);
+  color: var(--text-secondary);
+  vertical-align: top;
+}
+
+tr:hover td {
+  background: var(--bg-card-hover);
+}
+
+td strong {
+  color: var(--text-primary);
+}
+
+/* === Code Block === */
+.code-block {
+  background: #0d1117;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  overflow-x: auto;
+  margin: 16px 0;
+  font-family: 'Cascadia Code', 'Fira Code', 'Consolas', monospace;
+  font-size: 12.5px;
+  line-height: 1.8;
+  color: #c9d1d9;
+}
+
+.code-block .kw { color: #ff7b72; }
+.code-block .str { color: #a5d6ff; }
+.code-block .comment { color: #8b949e; }
+.code-block .fn { color: #d2a8ff; }
+.code-block .num { color: #79c0ff; }
+.code-block .type { color: #7ee787; }
+
+/* === Cards === */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 16px;
+  margin: 20px 0;
+}
+
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  transition: all 0.2s;
+}
+
+.card:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.card-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent-light);
+  margin-bottom: 8px;
+}
+
+.card-body {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* === Badges === */
+.badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.badge-green { background: rgba(34, 197, 94, 0.15); color: var(--green); }
+.badge-amber { background: rgba(245, 158, 11, 0.15); color: var(--amber); }
+.badge-red { background: rgba(239, 68, 68, 0.15); color: var(--red); }
+.badge-blue { background: rgba(59, 130, 246, 0.15); color: var(--accent-light); }
+.badge-purple { background: rgba(168, 85, 247, 0.15); color: var(--purple); }
+.badge-teal { background: rgba(20, 184, 166, 0.15); color: var(--teal); }
+
+/* === Flow Diagram === */
+.flow {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 20px 0;
+}
+
+.flow-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  position: relative;
+}
+
+.flow-step:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: 19px;
+  top: 40px;
+  bottom: -8px;
+  width: 2px;
+  background: linear-gradient(180deg, var(--accent), transparent);
+}
+
+.flow-num {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--bg-card);
+  border: 2px solid var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--accent-light);
+  flex-shrink: 0;
+  z-index: 1;
+}
+
+.flow-content {
+  flex: 1;
+  padding-bottom: 20px;
+}
+
+.flow-title {
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.flow-desc {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+/* === Alert === */
+.alert {
+  border-radius: var(--radius);
+  padding: 16px 20px;
+  margin: 16px 0;
+  font-size: 13px;
+}
+
+.alert-warn {
+  background: rgba(245, 158, 11, 0.08);
+  border: 1px solid rgba(245, 158, 11, 0.2);
+  color: var(--amber);
+}
+
+.alert-info {
+  background: rgba(59, 130, 246, 0.08);
+  border: 1px solid var(--border);
+  color: var(--accent-light);
+}
+
+.alert-danger {
+  background: rgba(239, 68, 68, 0.08);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  color: var(--red);
+}
+
+/* === Arch Diagram === */
+.arch {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  margin: 16px 0;
+}
+
+.arch-layer {
+  padding: 14px 18px;
+  border-radius: 8px;
+  margin-bottom: 8px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 500;
+  border: 1px solid;
+}
+
+.arch-layer:last-child { margin-bottom: 0; }
+
+.al-1 { background: rgba(168, 85, 247, 0.08); border-color: rgba(168, 85, 247, 0.2); color: var(--purple); }
+.al-2 { background: rgba(59, 130, 246, 0.08); border-color: var(--border); color: var(--accent-light); }
+.al-3 { background: rgba(20, 184, 166, 0.08); border-color: rgba(20, 184, 166, 0.2); color: var(--teal); }
+.al-4 { background: rgba(245, 158, 11, 0.08); border-color: rgba(245, 158, 11, 0.2); color: var(--amber); }
+.al-5 { background: rgba(34, 197, 94, 0.08); border-color: rgba(34, 197, 94, 0.2); color: var(--green); }
+.al-6 { background: rgba(59, 130, 246, 0.08); border-color: var(--border); color: var(--accent-light); }
+.al-7 { background: rgba(168, 85, 247, 0.08); border-color: rgba(168, 85, 247, 0.2); color: var(--purple); }
+
+.arch-layer .desc {
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+/* === Highlight Box === */
+.highlight {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.05), rgba(168, 85, 247, 0.05));
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  margin: 16px 0;
+}
+
+.highlight-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent-light);
+  margin-bottom: 10px;
+}
+
+/* === Comparison === */
+.compare-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 16px 0;
+}
+
+.compare-col {
+  border-radius: var(--radius);
+  padding: 20px;
+  border: 1px solid;
+}
+
+.compare-good {
+  background: rgba(34, 197, 94, 0.05);
+  border-color: rgba(34, 197, 94, 0.15);
+}
+
+.compare-bad {
+  background: rgba(239, 68, 68, 0.05);
+  border-color: rgba(239, 68, 68, 0.15);
+}
+
+.compare-col h4 {
+  margin-top: 0;
+  margin-bottom: 12px;
+}
+
+.compare-good h4 { color: var(--green); }
+.compare-bad h4 { color: var(--red); }
+
+.compare-col ul {
+  list-style: none;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.compare-col li {
+  padding: 6px 0;
+  padding-left: 20px;
+  position: relative;
+}
+
+.compare-good li::before { content: '✓'; position: absolute; left: 0; color: var(--green); }
+.compare-bad li::before { content: '✗'; position: absolute; left: 0; color: var(--red); }
+
+/* === Footer === */
+.footer {
+  text-align: center;
+  padding: 40px 0;
+  color: var(--text-muted);
+  font-size: 12px;
+  border-top: 1px solid var(--border);
+  margin-top: 48px;
+}
+
+/* === Responsive === */
+@media (max-width: 900px) {
+  .nav { transform: translateX(-100%); }
+  .nav.open { transform: translateX(0); }
+  .main { margin-left: 0; padding: 24px 20px; }
+  .hero { padding: 40px 20px; }
+  .hero h1 { font-size: 24px; }
+  .compare-grid { grid-template-columns: 1fr; }
+  .card-grid { grid-template-columns: 1fr; }
+}
+
+/* === Toggle Button === */
+.nav-toggle {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  z-index: 101;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  color: var(--accent-light);
+  cursor: pointer;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+
+@media (max-width: 900px) {
+  .nav-toggle { display: flex; }
+}
+
+/* === Animations === */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.section { animation: fadeUp 0.5s ease-out; }
+
+/* === Scrollbar === */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--bg-primary); }
+::-webkit-scrollbar-thumb { background: var(--bg-card); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+</style>
+</head>
+<body>
+
+<button class="nav-toggle" onclick="document.querySelector('.nav').classList.toggle('open')">☰</button>
+
+<!-- === Navigation === -->
+<nav class="nav" id="nav">
+  <div class="nav-brand">
+    <h2>AlphaPort2_Pack</h2>
+    <p>Ontology 应用探索报告</p>
+  </div>
+  <a class="nav-item" data-target="hero">封面</a>
+  <a class="nav-item" data-target="ch1">一、项目定位</a>
+  <a class="nav-item" data-target="ch2">二、架构全景</a>
+  <a class="nav-item" data-target="ch3">三、核心组件解析</a>
+  <a class="nav-item" data-target="ch4">四、七步决策链</a>
+  <a class="nav-item" data-target="ch5">五、自博弈闭环</a>
+  <a class="nav-item" data-target="ch6">六、数据灌入</a>
+  <a class="nav-item" data-target="ch7">七、前端可视化</a>
+  <a class="nav-item" data-target="ch8">八、Schema 管理</a>
+  <a class="nav-item" data-target="ch9">九、Palantir 差异</a>
+  <a class="nav-item" data-target="ch10">十、架构总结</a>
+  <a class="nav-item" data-target="ch11">十一、发现汇总</a>
+</nav>
+
+<!-- === Main === -->
+<main class="main">
+
+<!-- === Hero === -->
+<div class="hero" id="hero">
+  <h1>AlphaPort2_Pack · Ontology 应用探索报告</h1>
+  <p class="subtitle">代码级事实陈述 — 全量代码审查（后端 30+ Python + 前端 15+ Vue/TS）</p>
+  <div class="meta">
+    <span class="meta-chip">业务场景：<strong>深西港区泊位分配</strong></span>
+    <span class="meta-chip">后端：<strong>Python + OR-Tools + SimPy</strong></span>
+    <span class="meta-chip">前端：<strong>Vue3 + MapLibre GL</strong></span>
+    <span class="meta-chip">Ontology 版本：<strong>v0.2.0 L2</strong></span>
+    <span class="meta-chip">报告日期：<strong>2026-07-28</strong></span>
+  </div>
+</div>
+
+<!-- === Chapter 1 === -->
+<div class="section" id="ch1">
+  <div class="section-header">
+    <div class="section-num">1</div>
+    <div class="section-title">项目定位</div>
+  </div>
+  <p>AlphaPort2_Pack 是一个 <strong>Ontology 驱动的港口泊位分配决策副驾驶 PoC</strong>，用 Palantir Ontology 的核心概念重构了港口调度的决策链路。</p>
+  <div class="table-wrap">
+    <table>
+      <tr><th>维度</th><th>事实</th></tr>
+      <tr><td>业务场景</td><td>深西港区（SCT/CCT/MCT）集装箱班轮泊位分配</td></tr>
+      <tr><td>技术栈</td><td>后端 Python 3.11+ OR-Tools MIP + SimPy；前端 Vue3 + Pinia + MapLibre GL</td></tr>
+      <tr><td>运行模式</td><td>批算回放（replay_backtest.py），非生产在线 OS</td></tr>
+      <tr><td>Ontology 版本</td><td>v0.2.0，L2 冻结 schema（ontology_version.yaml）</td></tr>
+      <tr><td>代码规模</td><td>后端 ~4000 行 Python，前端 ~3000 行 Vue/TS，HTTP 服务器 ~1200 行</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- === Chapter 2 === -->
+<div class="section" id="ch2">
+  <div class="section-header">
+    <div class="section-num">2</div>
+    <div class="section-title">Ontology 架构全景</div>
+  </div>
+
+  <h3>2.1 Palantir 六大构件 → AlphaPort2 实现映射</h3>
+  <div class="table-wrap">
+    <table>
+      <tr><th>Palantir 构件</th><th>AlphaPort2 实现</th><th>状态</th></tr>
+      <tr>
+        <td><strong>Object Types</strong></td>
+        <td>objects.py → Vessel / Voyage / Berth / TideWindow / Provenance</td>
+        <td><span class="badge badge-green">完整</span></td>
+      </tr>
+      <tr>
+        <td>├ Properties</td>
+        <td>字段级定义 + _provenance dict（字段级溯源）</td>
+        <td><span class="badge badge-green">完整</span></td>
+      </tr>
+      <tr>
+        <td>├ Primary Key</td>
+        <td>{Type}:{id} 格式，validate_key() 强制</td>
+        <td><span class="badge badge-green">完整</span></td>
+      </tr>
+      <tr>
+        <td>└ Enum</td>
+        <td>VesselType / BerthStatus / VoyageStatus</td>
+        <td><span class="badge badge-green">完整</span></td>
+      </tr>
+      <tr>
+        <td><strong>Link Types</strong></td>
+        <td>links.py → SAILS / HAS_WINDOWS（materialized: false）</td>
+        <td><span class="badge badge-amber">未物化</span></td>
+      </tr>
+      <tr>
+        <td><strong>Action Types</strong></td>
+        <td>actions.py → AllocateBerthAction</td>
+        <td><span class="badge badge-green">最成熟</span></td>
+      </tr>
+      <tr>
+        <td>├ 前置/后置条件</td>
+        <td>check_precondition() / check_postcondition()</td>
+        <td><span class="badge badge-green">完整</span></td>
+      </tr>
+      <tr>
+        <td>├ 审计轨迹</td>
+        <td>ActionRecordStore（append-only, 无 DELETE）</td>
+        <td><span class="badge badge-green">完整</span></td>
+      </tr>
+      <tr>
+        <td><strong>Functions</strong></td>
+        <td>mapper.py (MIP) + crane_scheduler.py + jit_advisor.py</td>
+        <td><span class="badge badge-green">完整</span></td>
+      </tr>
+      <tr>
+        <td><strong>Interfaces</strong></td>
+        <td>cockpit_server.py REST API + Vue3 指挥舱</td>
+        <td><span class="badge badge-amber">无 OSDK</span></td>
+      </tr>
+    </table>
+  </div>
+
+  <h3>2.2 Palantir 三层架构 → AlphaPort2 实现映射</h3>
+  <div class="table-wrap">
+    <table>
+      <tr><th>Palantir 官方分层</th><th>AlphaPort2 对应实现</th></tr>
+      <tr>
+        <td><strong>Language</strong><br><span style="font-size:12px;color:var(--text-muted)">声明式建模语言</span></td>
+        <td>objects.py + links.py + actions.py + ontology_version.yaml（L2 冻结 schema）</td>
+      </tr>
+      <tr>
+        <td><strong>Engine</strong><br><span style="font-size:12px;color:var(--text-muted)">运行时引擎</span></td>
+        <td>store.py（Protocol）+ store_json.py / store_sqlite.py + actions.py（ActionRecordStore）</td>
+      </tr>
+      <tr>
+        <td><strong>Toolchain</strong><br><span style="font-size:12px;color:var(--text-muted)">OSDK + MCP + AIP</span></td>
+        <td>mapper.py（MIP）+ simulation.py（SimPy）+ self_play/ + cockpit_server.py</td>
+      </tr>
+    </table>
+  </div>
+</div>
+
+<!-- === Chapter 3 === -->
+<div class="section" id="ch3">
+  <div class="section-header">
+    <div class="section-num">3</div>
+    <div class="section-title">核心组件深入解析</div>
+  </div>
+
+  <h3>3.1 Object Types — 5 种对象类型</h3>
+  <div class="table-wrap">
+    <table>
+      <tr><th>对象类型</th><th>主键格式</th><th>核心字段</th><th>设计要点</th></tr>
+      <tr><td><strong>Vessel</strong></td><td>vessel:{imo}</td><td>name, type, loa_m, beam_m, draft_m, dwt</td><td>物理属性驱动泊位匹配</td></tr>
+      <tr><td><strong>Voyage</strong></td><td>voyage:{voyage_id}</td><td>vessel_imo, scheduled_eta, predicted_eta, actual_eta, berth_id, status</td><td>ETA 三态演化：scheduled → predicted → actual</td></tr>
+      <tr><td><strong>Berth</strong></td><td>berth:{id}</td><td>name, length_m, depth_m, status, quay_face</td><td>can_accommodate() 检查水深+长度+状态</td></tr>
+      <tr><td><strong>TideWindow</strong></td><td>tidewindow:{id}</td><td>berth_id, start_dt, end_dt, tide_height_m</td><td>潮汐窗口约束</td></tr>
+      <tr><td><strong>Provenance</strong></td><td>prov:{uuid}</td><td>source, fetched_at, confidence, raw_payload</td><td>字段级溯源——每个字段独立记录来源</td></tr>
+    </table>
+  </div>
+
+  <div class="highlight">
+    <div class="highlight-title">⚡ 字段级 Provenance 机制</div>
+    <p>这不是 Palantir 的 dataset 级血缘（"这个数据集从哪个 pipeline 来"），而是<strong>字段级血缘</strong>——"这个 ETA 值从哪个源、什么时间、什么置信度获取的"。每个 Voyage 对象的 <code>predicted_eta</code> 和 <code>actual_eta</code> 可以分别有独立的 Provenance 记录。</p>
+  </div>
+
+  <h3>3.2 Link Types — 2 种关联（未物化）</h3>
+  <div class="table-wrap">
+    <table>
+      <tr><th>Link</th><th>From → To</th><th>语义</th><th>物化状态</th></tr>
+      <tr><td><strong>SAILS</strong></td><td>Vessel → Voyage</td><td>船舶执行航次</td><td><span class="badge badge-amber">materialized: false</span></td></tr>
+      <tr><td><strong>HAS_WINDOWS</strong></td><td>Berth → TideWindow</td><td>泊位拥有潮汐窗口</td><td><span class="badge badge-amber">materialized: false</span></td></tr>
+    </table>
+  </div>
+  <div class="alert alert-warn">
+    <strong>当前状态：</strong>Link 在 ontology_version.yaml 中有声明，但未物化为独立 Store 对象。关联通过对象内字段（如 Voyage.vessel_imo）隐式表达，没有独立的 Link 查询引擎。图遍历需要手动跳转字段，无法声明式遍历 Link 图。
+  </div>
+
+  <h3>3.3 Action Types — 最成熟的组件</h3>
+  <p>Action 生命周期：<code>pending → approved → executed / rejected / modified</code></p>
+
+  <div class="table-wrap">
+    <table>
+      <tr><th>机制</th><th>实现</th><th>Palantir 对标</th></tr>
+      <tr><td><strong>前置条件</strong></td><td>check_precondition()</td><td><span class="badge badge-blue">对齐</span></td></tr>
+      <tr><td><strong>后置条件</strong></td><td>check_postcondition()</td><td><span class="badge badge-blue">对齐</span></td></tr>
+      <tr><td><strong>审计记录</strong></td><td>ActionRecord（V1.1 扩展版）</td><td><span class="badge badge-blue">对齐</span></td></tr>
+      <tr><td><strong>Append-only</strong></td><td>无 DELETE 方法</td><td><span class="badge badge-blue">对齐</span></td></tr>
+      <tr><td><strong>EXECUTED 不可改</strong></td><td>raise PermissionError</td><td><span class="badge badge-green">超越默认</span></td></tr>
+      <tr><td><strong>决策快照</strong></td><td>snapshot_at_decision</td><td><span class="badge badge-green">超越——可回到决策那一刻</span></td></tr>
+      <tr><td><strong>偏差分析</strong></td><td>delta_analysis() proposed vs actual</td><td><span class="badge badge-green">超越——闭环验证</span></td></tr>
+      <tr><td><strong>多方案生成</strong></td><td>_generate_alternatives()</td><td><span class="badge badge-blue">对齐</span></td></tr>
+      <tr><td><strong>人类回路</strong></td><td>revalidate() 修改后重验证</td><td><span class="badge badge-blue">对齐</span></td></tr>
+    </table>
+  </div>
+
+  <div class="highlight">
+    <div class="highlight-title">📸 决策时刻快照（snapshot_at_decision）</div>
+    <p>AlphaPort2 独有设计——在每次泊位分配决策时，冻结整个 Ontology Store 的快照。你可以回到决策那一刻，用当时的完整状态重新运行 MIP 求解，看 AI 当时"看到了什么"。</p>
+  </div>
+
+  <h3>3.4 Functions — 四大函数模块</h3>
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-title">FunctionRegistry</div>
+      <div class="card-body">函数版本管理：内存 dict + FunctionVersion（含 code_hash + deployed_at）</div>
+    </div>
+    <div class="card">
+      <div class="card-title">BerthAllocationMapper</div>
+      <div class="card-body">泊位分配 MIP 求解：OR-Tools CBC，5 种目标函数（min_waiting_time / min_cost / best_fit / min_carbon / min_risk）</div>
+    </div>
+    <div class="card">
+      <div class="card-title">CraneScheduler</div>
+      <div class="card-body">岸桥调度 MIP：OR-Tools，min_makespan 目标</div>
+    </div>
+    <div class="card">
+      <div class="card-title">JITAdvisor</div>
+      <div class="card-body">JIT 减速方案对比：全速 / 巡航 / 减速三方案，含燃油成本</div>
+    </div>
+  </div>
+
+  <h3>3.5 Interfaces — 后端 REST API + 前端指挥舱</h3>
+  <h4>后端 API</h4>
+  <div class="table-wrap">
+    <table>
+      <tr><th>端点</th><th>方法</th><th>功能</th></tr>
+      <tr><td>/api/cockpit</td><td>GET</td><td>扁平化驾驶舱载荷（KPI / bar / anomaly / ship）</td></tr>
+      <tr><td>/api/berths</td><td>GET</td><td>泊位几何（twin_extracted.json）</td></tr>
+      <tr><td>/api/vessels</td><td>GET</td><td>回测船位（演示窗过滤 + 同泊冲突兜底）</td></tr>
+      <tr><td>/api/vessel/&lt;name&gt;/timeline</td><td>GET</td><td>单船回测时间轴 + 七步链闭环数据</td></tr>
+      <tr><td>/api/config</td><td>GET/POST</td><td>配置读写</td></tr>
+      <tr><td>/api/run</td><td>POST</td><td>触发 replay_backtest.py 重算</td></tr>
+      <tr><td>/api/run/status</td><td>GET</td><td>引擎运行状态</td></tr>
+      <tr><td>/tiles/&lt;source&gt;/&lt;z&gt;/&lt;x&gt;/&lt;y&gt;</td><td>GET</td><td>瓦片本地缓存 + 白名单反代</td></tr>
+    </table>
+  </div>
+
+  <h4>前端组件</h4>
+  <div class="table-wrap">
+    <table>
+      <tr><th>组件</th><th>功能</th><th>Ontology 关联</th></tr>
+      <tr><td><strong>HarborMap.vue</strong></td><td>港区卫星图 + 船点 + 泊位矩形</td><td>Object 可视化</td></tr>
+      <tr><td><strong>GlobeView.vue</strong></td><td>全球航运图 + 航线通道</td><td>Voyage 可视化</td></tr>
+      <tr><td><strong>LeftPanel.vue</strong></td><td>KPI 概览 + ETA/航线柱状图</td><td>聚合指标</td></tr>
+      <tr><td><strong>RightPanel.vue</strong></td><td>回测指标 + AI vs 实际异常列表</td><td>Action Record 展示</td></tr>
+      <tr><td><strong>ChainBar.vue</strong></td><td>七步因果链底栏</td><td>决策链可视化</td></tr>
+      <tr><td><strong>DetailPopup.vue</strong></td><td>单船时间轴 + 七步链闭环卡片</td><td><strong>核心交互组件</strong></td></tr>
+      <tr><td><strong>TopBar.vue</strong></td><td>Provenance 标签 + showcase + 节拍</td><td>Provenance 可视化</td></tr>
+    </table>
+  </div>
+
+  <div class="highlight">
+    <div class="highlight-title">🎯 DetailPopup 七步链闭环卡片</div>
+    <p>点击任意船点，展开 5 张卡片：① 可信度评估 → ② MIP 决策 → ③ 合规检查 → ④ 级联影响 → ⑤ 仿真脆弱点</p>
+  </div>
+
+  <h3>3.6 Store & Fork — 存储与分支</h3>
+  <div class="code-block">
+<span class="comment"># 存储架构</span>
+OntologyStore (Protocol)
+├── read_snapshot() → dict[str, OntologyObject]
+├── write(key, obj)
+├── <span class="fn">fork</span>() → OntologyStore          <span class="comment"># deepcopy 快照隔离</span>
+├── get(key) / get_sync(key)
+├── export_snapshot() / import_snapshot()
+└── from_objects(objects) → Store
+
+<span class="comment"># 三种实现</span>
+├── InMemoryOntologyStore           <span class="comment"># 单写者 asyncio.Lock 串行化</span>
+├── JsonFileStore                   <span class="comment"># 每次 write 后 flush 到 JSON</span>
+└── SqliteOntologyStore             <span class="comment"># 表 objects(key PK, type, version, payload)</span>
+  </div>
+
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-title">Fork 机制</div>
+      <div class="card-body">fork() 返回新的 InMemoryOntologyStore，通过 deepcopy 实现快照隔离。用于 SimPy 仿真和自博弈对比。</div>
+    </div>
+    <div class="card">
+      <div class="card-title">Append-only 审计</div>
+      <div class="card-body">SqliteActionRecordStore 只有 INSERT 和 UPDATE，没有 DELETE。EXECUTED 记录不可改（raise PermissionError），确保审计轨迹不可篡改。</div>
+    </div>
+  </div>
+</div>
+
+<!-- === Chapter 4 === -->
+<div class="section" id="ch4">
+  <div class="section-header">
+    <div class="section-num">4</div>
+    <div class="section-title">七步决策链 — Ontology 的核心运作方式</div>
+  </div>
+  <p>AlphaPort2 将港口泊位分配决策拆解为七步链条，每一步都有 Ontology 对象参与：</p>
+
+  <div class="flow">
+    <div class="flow-step">
+      <div class="flow-num">1</div>
+      <div class="flow-content">
+        <div class="flow-title">AIS 船位</div>
+        <div class="flow-desc">ais_synth.py（合成模式）/ ais_live.py（Live 模式）→ 创建/更新 Vessel + Voyage 对象写入 Store</div>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num">2</div>
+      <div class="flow-content">
+        <div class="flow-title">ETA 预测</div>
+        <div class="flow-desc">Hydrator 三级 fallback 编排（PortOps2 → Hi-Dolphin → AIS naive）+ credibility.py 可信度判定 + source_authority.py 多源裁决</div>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num">3</div>
+      <div class="flow-content">
+        <div class="flow-title">泊位调度</div>
+        <div class="flow-desc">BerthAllocationMapper MIP 求解（OR-Tools CBC）→ _generate_alternatives() 多方案生成 → SolveOutcome 显式状态</div>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num">4</div>
+      <div class="flow-content">
+        <div class="flow-title">岸桥作业 + SimPy 推演</div>
+        <div class="flow-desc">CraneScheduler MIP 岸桥调度 + OntologySimulator（Fork → Override → Apply Action → n_scenarios 推演 → 聚合 + 失败模式分析）</div>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num">5</div>
+      <div class="flow-content">
+        <div class="flow-title">合规检查</div>
+        <div class="flow-desc">ComplianceChecker 4 规则校验（EDI 重发/配载重跑/非在场箱/船公司确认）+ scct_rules.py 硬规则检查（铜鼓航道/CCT 周转/准班窗）</div>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num">6</div>
+      <div class="flow-content">
+        <div class="flow-title">履约包生成</div>
+        <div class="flow-desc">FulfillmentPackageBuilder 6 章节 MD+HTML 履约包 + impact.py 级联影响分析（displace/release/neighbor 三类）</div>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num">7</div>
+      <div class="flow-content">
+        <div class="flow-title">离港确认</div>
+        <div class="flow-desc">ActionRecord 归档（含 snapshot_at_decision）+ delta_analysis() proposed vs actual 偏差分析 → 闭环反馈到自博弈学习层</div>
+      </div>
+    </div>
+  </div>
+
+  <h3>ETA 预测的三级 Fallback</h3>
+  <div class="code-block">
+PortOps2（主源，置信度 <span class="num">0.85</span>）
+    ↓ 失败
+Hi-Dolphin（降级，置信度 <span class="num">0.60</span>）
+    ↓ 失败
+AIS naive（兜底，置信度 <span class="num">0.30</span>，Haversine 距离/航速推算）
+  </div>
+
+  <h3>合规规则</h3>
+  <div class="table-wrap">
+    <table>
+      <tr><th>规则</th><th>触发条件</th><th>Severity</th><th>动作</th></tr>
+      <tr><td>R1 EDI 报文重发</td><td>ETA 偏移 ≥ 6h</td><td><span class="badge badge-amber">WARNING</span></td><td>重新发送 EDI</td></tr>
+      <tr><td>R2 配载重跑</td><td>泊位变更</td><td><span class="badge badge-red">CRITICAL</span></td><td>重新生成配载图</td></tr>
+      <tr><td>R3 非在场箱分析</td><td>ETA 偏移 ≥ 12h</td><td><span class="badge badge-amber">WARNING</span></td><td>检查堆场箱位</td></tr>
+      <tr><td>R4 船公司确认</td><td>ETA 偏移 ≥ 24h</td><td><span class="badge badge-red">CRITICAL</span></td><td>通知船公司</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- === Chapter 5 === -->
+<div class="section" id="ch5">
+  <div class="section-header">
+    <div class="section-num">5</div>
+    <div class="section-title">自博弈学习闭环 — Ontology 的递归应用</div>
+  </div>
+  <p>AlphaPort2 设计了一个<strong>"用 Ontology 评估 Ontology"</strong>的递归验证机制：</p>
+
+  <div class="code-block">
+历史决策回放          AI vs 人类对比           参数调优建议
+ReplayEngine    →    DecisionComparator  →   ParamTuner
+(从 ActionRecord     (MIP 重算 vs 人类实际,    (统计 AI 胜率,
+ 提取 EXECUTED        双路 SimPy 推演,          分组分析,
+ 记录 + 快照)         delta 计算)               只建议不自动修改)
+                                                      ↓
+                                              TuningApplier
+                                              (建议 → Mapper 配置)
+  </div>
+
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-title">5.1 ReplayEngine</div>
+      <div class="card-body">从 ActionRecordStore 提取 EXECUTED 记录。每个 DecisionPoint 包含 action_record + snapshot + proposed_berth + actual_berth，按 proposed_at 排序。</div>
+    </div>
+    <div class="card">
+      <div class="card-title">5.2 DecisionComparator</div>
+      <div class="card-body">从快照重建 Store → 跑 MIP 得到 AI 建议 → 双路 SimPy 推演（AI vs 人类）。ComparisonResult 包含 delta_waiting_time / delta_cost / ai_is_better / reasoning。</div>
+    </div>
+    <div class="card">
+      <div class="card-title">5.3 ParamTuner</div>
+      <div class="card-body">产出 TuningReport：AI 胜率、平均 delta、约束分析。三级建议：constraint_suspension / objective_weight / confidence_calibration。<strong>只建议，不自动修改</strong>。</div>
+    </div>
+    <div class="card">
+      <div class="card-title">5.4 TuningApplier</div>
+      <div class="card-body">to_mapper_config() 将调优建议转为 Mapper 配置字典。需人工确认后才能 apply_tuning() 到 Mapper。</div>
+    </div>
+  </div>
+</div>
+
+<!-- === Chapter 6 === -->
+<div class="section" id="ch6">
+  <div class="section-header">
+    <div class="section-num">6</div>
+    <div class="section-title">数据灌入（Hydration）— Ontology 与外部世界的接口</div>
+  </div>
+
+  <h3>三级 ETA Fallback 管道</h3>
+  <div class="table-wrap">
+    <table>
+      <tr><th>外部数据源</th><th>适配器</th><th>置信度</th></tr>
+      <tr><td>PortOps2 HTTP API</td><td>portops2_adapter.py</td><td><span class="badge badge-green">0.85</span></td></tr>
+      <tr><td>Hi-Dolphin OAuth2</td><td>shipxy_adapter.py</td><td><span class="badge badge-amber">0.60</span></td></tr>
+      <tr><td>AIS naive Haversine</td><td>hydrator._naive_eta()</td><td><span class="badge badge-red">0.30</span></td></tr>
+    </table>
+  </div>
+
+  <h3>Provenance 溯源</h3>
+  <p>每次 ETA 灌入都会创建 Provenance 记录：<strong>source</strong>（数据源标识）、<strong>fetched_at</strong>（获取时间）、<strong>confidence</strong>（置信度）、<strong>raw_payload</strong>（原始响应）。多源裁决时，败者记录也保留在 Provenance 中，形成完整的决策证据链。</p>
+
+  <div class="highlight">
+    <div class="highlight-title">🔑 可信度门控</div>
+    <p>华南近洋航线（南沙/香港/盐田出发）→ <span class="badge badge-amber">LOW（待人工确认）</span>；ais_naive 来源 → LOW；其他 → <span class="badge badge-green">HIGH（自动确认）</span>。LOW 可信度的 ETA 不会直接进入 MIP 求解，需 confirm_eta() 人工解挂。</p>
+  </div>
+</div>
+
+<!-- === Chapter 7 === -->
+<div class="section" id="ch7">
+  <div class="section-header">
+    <div class="section-num">7</div>
+    <div class="section-title">前端可视化 — Ontology 的用户界面</div>
+  </div>
+
+  <h3>数据流</h3>
+  <div class="code-block">
+replay_backtest.py（批算）
+    ↓ replay_data.json
+cockpit_server.py（flatten_cockpit）
+    ↓ HTTP JSON
+Pinia store（fetchCockpit → mapCockpit）
+    ↓ Domain Model
+Vue 组件渲染
+  </div>
+
+  <h3>关键交互设计</h3>
+  <div class="code-block">
+用户点击船点 (HarborMap.vue)
+    ↓
+store.openShipDetail(ship)
+    ↓ GET /api/vessel/&lt;name&gt;/timeline
+    ↓
+DetailPopup.vue 渲染：
+    ├ 时间轴（阶段色块 + 关键事件标记）
+    └ 七步链闭环卡片 ×5
+        ├ 可信度评估
+        ├ MIP 决策
+        ├ 合规检查
+        ├ 级联影响
+        └ 仿真脆弱点
+  </div>
+
+  <h3>诚实标注设计</h3>
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-title">Provenance 标签</div>
+      <div class="card-body">SYNTHETIC（黄色）/ ENGINE（青色）/ UNKNOWN（灰色）</div>
+    </div>
+    <div class="card">
+      <div class="card-title">回测标注</div>
+      <div class="card-body">「回测-合成船位」「回测引擎」「合成 DEMO」</div>
+    </div>
+    <div class="card">
+      <div class="card-title">LIVE/DEMO 模式</div>
+      <div class="card-body">ChainBar 底栏标注当前数据模式</div>
+    </div>
+  </div>
+
+  <h3>DTO-Adapter-Domain 模式</h3>
+  <p>前端采用三层类型隔离：<strong>DTO 层</strong>（types/api.ts，与后端 JSON 1:1）→ <strong>Adapter 层</strong>（adapters/*.ts，DTO→Domain 转换）→ <strong>Domain 层</strong>（UI 消费模型）。组件不直接接触 DTO 字段名，所有状态映射集中在 adapters，避免硬编码。</p>
+</div>
+
+<!-- === Chapter 8 === -->
+<div class="section" id="ch8">
+  <div class="section-header">
+    <div class="section-num">8</div>
+    <div class="section-title">Schema 管理 — ontology_version.yaml</div>
+  </div>
+
+  <h3>L2 冻结 Schema</h3>
+  <div class="code-block">
+<span class="kw">version</span>: <span class="str">"0.2"</span>
+<span class="kw">package_version</span>: <span class="str">"0.2.0"</span>
+<span class="kw">frozen_at</span>: <span class="str">"2026-07-22"</span>
+<span class="kw">frozen_level</span>: <span class="str">"L2"</span>  <span class="comment"># 字段名 + 类型 + 语义</span>
+
+<span class="kw">source_of_truth</span>: <span class="str">"portontology/objects.py (+ actions.ActionStatus)"</span>
+
+<span class="kw">enums</span>:
+  <span class="type">VesselType</span>: [container, bulk, tanker]
+  <span class="type">BerthStatus</span>: [occupied, idle, maintenance]
+  <span class="type">VoyageStatus</span>: [en_route, at_berth, departed]
+  <span class="type">ActionStatus</span>: [pending, approved, executed, rejected, modified]
+
+<span class="kw">links</span>:
+  sails: { from: <span class="type">Vessel</span>, to: <span class="type">Voyage</span>, materialized: <span class="kw">false</span> }
+  has_windows: { from: <span class="type">Berth</span>, to: <span class="type">TideWindow</span>, materialized: <span class="kw">false</span> }
+
+<span class="kw">actions</span>:
+  allocate_berth:
+    signature_frozen: <span class="str">L1</span>
+
+<span class="kw">rules_semantic</span>:
+  eta_source_priority: [...]
+  credibility: { ... }
+  scct_hard_rules: { ... }
+  </div>
+
+  <h3>Schema 演进现状</h3>
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-title">✓ 可以做</div>
+      <div class="card-body">对象属性增加（向后兼容）；Action API name 保存后不可编辑</div>
+    </div>
+    <div class="card">
+      <div class="card-title">✗ 不能做</div>
+      <div class="card-body">没有 Schema 迁移工具（Backfill 需手动处理）；Function 升级版本需手动更新 Action 引用</div>
+    </div>
+    <div class="card">
+      <div class="card-title">⚡ 诚实标注</div>
+      <div class="card-body">IMPLEMENTED_RULES / NOT_IMPLEMENTED_RULES 诚实标注实现边界</div>
+    </div>
+  </div>
+</div>
+
+<!-- === Chapter 9 === -->
+<div class="section" id="ch9">
+  <div class="section-header">
+    <div class="section-num">9</div>
+    <div class="section-title">与 Palantir Ontology 的关键差异</div>
+  </div>
+
+  <div class="compare-grid">
+    <div class="compare-col compare-good">
+      <h4>7 项独有增强（公开资料中未见 Palantir 默认实现）</h4>
+      <ul>
+        <li><strong>字段级 Provenance</strong> — 每 ETA 值独立溯源到数据源+时间+置信度</li>
+        <li><strong>决策时刻快照</strong> — 可回到决策那一刻的完整 Ontology 状态</li>
+        <li><strong>七步因果链</strong> — 从 AIS 到离港确认完整因果链可视化</li>
+        <li><strong>自博弈闭环</strong> — 历史决策回放评估 AI 建议，只建议不自动修改</li>
+        <li><strong>多时段推演</strong> — 连续多时段 SimPy 推演</li>
+        <li><strong>级联影响分析</strong> — 改泊三类连锁反应（displace/release/neighbor）</li>
+        <li><strong>履约包生成</strong> — 6 章节 MD+HTML，可注入 LLM 生成客户口径</li>
+      </ul>
+    </div>
+    <div class="compare-col compare-bad">
+      <h4>6 项关键缺口</h4>
+      <ul>
+        <li><strong>安全权限模型</strong> — 无 Markings/Permissions/ACL，任何人可读写</li>
+        <li><strong>事件系统</strong> — PoC 级 asyncio.Queue，Kafka 未实现</li>
+        <li><strong>Link 物化</strong> — materialized: false，无独立图遍历查询</li>
+        <li><strong>OSDK 代码生成</strong> — 前端类型手写，无编译时类型安全</li>
+        <li><strong>测试覆盖</strong> — pyproject.toml 配置了 testpaths 但 tests/ 目录不存在</li>
+        <li><strong>多租户</strong> — 单项目单命名空间，无法多组织隔离</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="alert alert-warn">
+    <strong>⚠️ 注意：</strong>"超越 Palantir"判断基于公开资料对比，Palantir 闭源平台可能有未公开的类似功能。评估者既参与了标准定义又参与了项目实现，存在自评偏差可能。
+  </div>
+</div>
+
+<!-- === Chapter 10 === -->
+<div class="section" id="ch10">
+  <div class="section-header">
+    <div class="section-num">10</div>
+    <div class="section-title">项目架构总结</div>
+  </div>
+
+  <h3>架构层次</h3>
+  <div class="arch">
+    <div class="arch-layer al-1">
+      用户界面层 — Vue3 + MapLibre + Pinia
+      <div class="desc">HarborMap / GlobeView / DetailPopup / Panels</div>
+    </div>
+    <div class="arch-layer al-2">
+      接口层 — cockpit_server.py (REST API) + adapters/*.ts (DTO→Domain)
+      <div class="desc">8 个 API 端点 + 三层类型隔离</div>
+    </div>
+    <div class="arch-layer al-3">
+      七步决策链引擎层
+      <div class="desc">[1]AIS → [2]ETA → [3]MIP → [4]SimPy → [5]Compliance → [6]Fulfillment → [7]Archive</div>
+    </div>
+    <div class="arch-layer al-4">
+      自博弈学习层
+      <div class="desc">ReplayEngine → DecisionComparator → ParamTuner → TuningApplier</div>
+    </div>
+    <div class="arch-layer al-5">
+      Ontology 核心层
+      <div class="desc">Object Types / Action Types / Functions / Store & Fork / Links / Events(PoC)</div>
+    </div>
+    <div class="arch-layer al-6">
+      数据灌入层
+      <div class="desc">Hydrator (三级 fallback) / SourceAuthority / PortOps2 / Hi-Dolphin / AIS</div>
+    </div>
+    <div class="arch-layer al-7">
+      存储层
+      <div class="desc">InMemoryStore / JsonFileStore / SqliteStore / ActionRecordStore (append-only)</div>
+    </div>
+  </div>
+
+  <h3>核心设计模式</h3>
+  <div class="table-wrap">
+    <table>
+      <tr><th>模式</th><th>实现</th><th>Ontology 关联</th></tr>
+      <tr><td><strong>Protocol 抽象</strong></td><td>OntologyStore Protocol</td><td>多后端可互换（Memory/JSON/SQLite）</td></tr>
+      <tr><td><strong>Append-only 审计</strong></td><td>ActionRecordStore</td><td>不可变审计轨迹</td></tr>
+      <tr><td><strong>Fork 隔离</strong></td><td>OntologyStore.fork()</td><td>平行世界推演</td></tr>
+      <tr><td><strong>三级 Fallback</strong></td><td>Hydrator</td><td>数据源降级策略</td></tr>
+      <tr><td><strong>多源裁决</strong></td><td>SourceAuthority</td><td>优先级排序 + Provenance 溯源</td></tr>
+      <tr><td><strong>DTO-Adapter-Domain</strong></td><td>adapters/*.ts</td><td>前后端类型安全隔离</td></tr>
+      <tr><td><strong>纯函数注册式规则</strong></td><td>ComplianceChecker</td><td>规则可扩展不耦合</td></tr>
+      <tr><td><strong>只建议不自动修改</strong></td><td>ParamTuner</td><td>人工回路安全设计</td></tr>
+      <tr><td><strong>诚实标注边界</strong></td><td>NOT_IMPLEMENTED_RULES / provenance 标签</td><td>PoC 诚实度</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- === Chapter 11 === -->
+<div class="section" id="ch11">
+  <div class="section-header">
+    <div class="section-num">11</div>
+    <div class="section-title">探索发现汇总</div>
+  </div>
+
+  <div class="compare-grid">
+    <div class="compare-col compare-good">
+      <h4>做得好的地方</h4>
+      <ul>
+        <li><strong>Action Types 最成熟</strong> — 前置/后置条件、append-only 审计、决策快照、偏差分析、多方案、人类回路，完整事务性闭环</li>
+        <li><strong>字段级 Provenance</strong> — 超越 dataset 级血缘，每 ETA 值可追溯</li>
+        <li><strong>七步决策链完整</strong> — 从 AIS 到离港确认全链路有 Ontology 对象参与</li>
+        <li><strong>自博弈闭环有独创性</strong> — 用 Ontology 评估 Ontology 的递归验证</li>
+        <li><strong>诚实标注边界</strong> — NOT_IMPLEMENTED_RULES、provenance 标签、合成/live 区分</li>
+      </ul>
+    </div>
+    <div class="compare-col compare-bad">
+      <h4>需要注意的地方</h4>
+      <ul>
+        <li><strong>安全是最大缺口</strong> — 无任何权限控制，所有对象可读写</li>
+        <li><strong>Link 未物化</strong> — 关联靠字段隐式表达，无图遍历能力</li>
+        <li><strong>事件系统仅 PoC</strong> — Kafka 未实现，无法支撑实时架构</li>
+        <li><strong>无自动化测试</strong> — tests/ 目录不存在</li>
+        <li><strong>无 OSDK 代码生成</strong> — 前端类型手写，Schema 变更需手动同步</li>
+        <li><strong>"超越"判断需谨慎</strong> — 基于公开资料对比，Palantir 可能有未公开功能</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  <p>报告生成：2026-07-28 · 探索方式：全量代码级审查 · 代码版本：PortOntology v0.2.0</p>
+  <p>报告定位：代码级事实陈述，不做评分对标（评分另见对标评估报告）</p>
+</div>
+
+</main>
+
+<script>
+// Navigation scroll
+document.querySelectorAll('.nav-item').forEach(item => {
+  item.addEventListener('click', function() {
+    const target = this.dataset.target;
+    const el = document.getElementById(target);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    document.querySelector('.nav').classList.remove('open');
+  });
+});
+
+// Active nav on scroll
+const sections = document.querySelectorAll('.section, .hero');
+const navItems = document.querySelectorAll('.nav-item');
+
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(section => {
+    const rect = section.getBoundingClientRect();
+    if (rect.top <= 120) {
+      current = section.id;
+    }
+  });
+  navItems.forEach(item => {
+    item.classList.toggle('active', item.dataset.target === current);
+  });
+});
+</script>
+
+</body>
+</html>
